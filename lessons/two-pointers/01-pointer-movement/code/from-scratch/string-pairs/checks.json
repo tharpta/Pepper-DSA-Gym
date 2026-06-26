@@ -1,0 +1,38 @@
+{
+  "steps": {
+    "scratch-string-pairs": [
+      {
+        "type": "rejectSlicingShortcut",
+        "function": "inward_string_pairs",
+        "message": "No. That is a Python shortcut. This drill is for pointer movement."
+      },
+      {
+        "type": "rejectReverseBuiltins",
+        "function": "inward_string_pairs",
+        "message": "No. That is a Python shortcut. This drill is for pointer movement."
+      },
+      {
+        "type": "rejectRightLenExclusive",
+        "function": "inward_string_pairs",
+        "sequence": "text",
+        "message": "No. For this drill, right should start at the last valid index: len(text) - 1."
+      },
+      {
+        "type": "requireTwoPointersOppositeBounds",
+        "function": "inward_string_pairs",
+        "sequence": "text",
+        "message": "No. Use two pointers: left = 0 and right = len(text) - 1."
+      },
+      {
+        "type": "requireWhileLoop",
+        "function": "inward_string_pairs",
+        "message": "No. This rep is about the two-pointer loop. Use a while loop."
+      },
+      {
+        "type": "requirePointerMoves",
+        "function": "inward_string_pairs",
+        "message": "No. Your pointers never move inward. That loop either breaks early or runs forever."
+      }
+    ]
+  }
+}

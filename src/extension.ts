@@ -15,12 +15,16 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   const drillService = new DrillService();
   const runner = new PythonRunner(context, drillService);
   const treeProvider = new PepperTreeProvider(lessonLoader, progressStore);
+  void runner.ensurePythonEnv(true).catch((error) => {
+    const message = error instanceof Error ? error.message : String(error);
+    void vscode.window.showWarningMessage(`Pepper could not prepare .pepper-dsa/.venv: ${message}`);
+  });
 
   context.subscriptions.push(
     vscode.window.registerTreeDataProvider('pepperDsa.lessonTree', treeProvider),
-    vscode.commands.registerCommand('pepperDsa.openLesson', async (lessonId?: string) => {
+    vscode.commands.registerCommand('pepperDsa.openLesson', async (lessonId?: string, stageId?: string) => {
       await runCommand(async () => {
-        await LessonPanel.openLesson(context, lessonLoader, progressStore, drillService, runner, lessonId);
+        await LessonPanel.openLesson(context, lessonLoader, progressStore, drillService, runner, lessonId, stageId);
       });
     }),
     vscode.commands.registerCommand('pepperDsa.submit', async () => {
@@ -35,9 +39,8 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
           return;
         }
         await progressStore.resetLesson(lesson);
-        await drillService.resetDrillFile(lesson);
         treeProvider.refresh();
-        void vscode.window.showInformationMessage('Pepper reset the lesson and restored the starter file.');
+        void vscode.window.showInformationMessage('Pepper reset the lesson progress.');
       });
     }),
     vscode.commands.registerCommand('pepperDsa.startDailyGym', async () => {
@@ -50,12 +53,12 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         await vscode.window.withProgress(
           {
             location: vscode.ProgressLocation.Notification,
-            title: 'Pepper DSA: creating .venv and installing pytest',
-            cancellable: false
-          },
-          async () => runner.createPythonEnv()
+              title: 'Pepper DSA: creating .pepper-dsa/.venv and installing pytest',
+              cancellable: false
+            },
+          async () => runner.ensurePythonEnv(false)
         );
-        void vscode.window.showInformationMessage('Python environment ready. pytest is installed.');
+        void vscode.window.showInformationMessage('Pepper local Python environment ready. pytest is installed.');
       });
     })
   );

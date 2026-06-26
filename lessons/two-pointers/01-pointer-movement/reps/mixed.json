@@ -1,0 +1,220 @@
+{
+  "reps": [
+    {
+      "id": "recognize-mirrored-positions",
+      "stageId": "practice",
+      "type": "quiz",
+      "quizKind": "recognition",
+      "title": "Recognize Mirrored Positions",
+      "prompt": "You need to compare the first item with the last item, then the second item with the second-to-last item. What pattern is this?",
+      "hint": "The useful values live at opposite ends.",
+      "teachingAfterThreeMisses": "This is an inward two-pointer scan. Start left at 0, right at len(items) - 1, inspect both ends, then move inward.",
+      "successFeedback": "Pattern recognized.",
+      "choices": [
+        {
+          "id": "sliding-window",
+          "text": "Sliding window",
+          "correct": false,
+          "feedback": "No. A sliding window tracks a moving range. This compares mirrored positions."
+        },
+        {
+          "id": "two-pointers",
+          "text": "Inward two pointers",
+          "correct": true,
+          "feedback": "Correct. Opposite ends are the signal."
+        },
+        {
+          "id": "binary-search",
+          "text": "Binary search",
+          "correct": false,
+          "feedback": "No. There is no midpoint decision here."
+        }
+      ]
+    },
+    {
+      "id": "right-empty-list",
+      "stageId": "practice",
+      "type": "quiz",
+      "quizKind": "recognition",
+      "title": "Empty List Bound",
+      "prompt": "nums is empty. left = 0 and right = len(nums) - 1. What is right?",
+      "hint": "len([]) is 0.",
+      "teachingAfterThreeMisses": "For an empty list, right is -1. The loop `left < right` is false, so the code does not index into the empty list.",
+      "successFeedback": "Correct. Good rep.",
+      "choices": [
+        {
+          "id": "minus-one",
+          "text": "-1",
+          "correct": true,
+          "feedback": "Correct. The loop will not run."
+        },
+        {
+          "id": "zero",
+          "text": "0",
+          "correct": false,
+          "feedback": "No. len([]) - 1 is -1."
+        },
+        {
+          "id": "throws",
+          "text": "It throws immediately.",
+          "correct": false,
+          "feedback": "No. Computing the bound is safe. Indexing would be risky."
+        }
+      ]
+    },
+    {
+      "id": "loop-condition-pairs",
+      "stageId": "practice",
+      "type": "quiz",
+      "quizKind": "codeChoice",
+      "title": "Choose The Loop",
+      "prompt": "Which loop visits only real mirrored pairs?",
+      "hint": "The middle item in an odd-length input has no partner.",
+      "teachingAfterThreeMisses": "`while left < right` stops when there is no pair left. `<=` includes the middle item. `!=` can break on even lengths after the pointers cross.",
+      "successFeedback": "Clean. That one counts.",
+      "choices": [
+        {
+          "id": "lt",
+          "text": "while left < right:\n    pairs.append((nums[left], nums[right]))\n    left += 1\n    right -= 1",
+          "correct": true,
+          "feedback": "Correct. That is the pair loop."
+        },
+        {
+          "id": "le",
+          "text": "while left <= right:\n    pairs.append((nums[left], nums[right]))\n    left += 1\n    right -= 1",
+          "correct": false,
+          "feedback": "No. That includes the middle item as a fake pair."
+        },
+        {
+          "id": "neq",
+          "text": "while left != right:\n    pairs.append((nums[left], nums[right]))\n    left += 1\n    right -= 1",
+          "correct": false,
+          "feedback": "No. On even lengths the pointers can cross without being equal."
+        }
+      ]
+    },
+    {
+      "id": "target-sum-movement",
+      "stageId": "practice",
+      "type": "quiz",
+      "quizKind": "codeChoice",
+      "title": "Target Sum Movement",
+      "prompt": "For a sorted target-sum two-pointer problem, the current sum is too small. Which pointer usually moves?",
+      "hint": "To increase the sum, replace the smaller value.",
+      "teachingAfterThreeMisses": "In sorted target-sum problems, movement depends on the comparison. Too small means move left forward. Too large means move right backward.",
+      "successFeedback": "Correct. Movement is a decision.",
+      "choices": [
+        {
+          "id": "left-forward",
+          "text": "Move left forward.",
+          "correct": true,
+          "feedback": "Correct. You need a bigger value."
+        },
+        {
+          "id": "right-back",
+          "text": "Move right backward.",
+          "correct": false,
+          "feedback": "No. That usually makes the sum smaller."
+        },
+        {
+          "id": "both",
+          "text": "Always move both pointers.",
+          "correct": false,
+          "feedback": "No. Moving both every time is not correct for target-sum problems."
+        }
+      ]
+    },
+    {
+      "id": "bug-exclusive-right-choice",
+      "stageId": "practice",
+      "type": "quiz",
+      "quizKind": "bugFinding",
+      "title": "Find The Bound Bug",
+      "prompt": "Bug hunt:\n\nleft = 0\nright = len(nums)\nwhile left < right:\n    pairs.append((nums[left], nums[right]))\n    left += 1\n    right -= 1\n\nWhat is the first bug?",
+      "hint": "Look at nums[right] on the first loop.",
+      "teachingAfterThreeMisses": "`right = len(nums)` points one step past the last valid index. For this drill use `right = len(nums) - 1`.",
+      "successFeedback": "Correct. Good catch.",
+      "choices": [
+        {
+          "id": "right",
+          "text": "right starts at len(nums), which is past the last valid index.",
+          "correct": true,
+          "feedback": "Correct. That is the off-by-one."
+        },
+        {
+          "id": "left",
+          "text": "left should start at 1.",
+          "correct": false,
+          "feedback": "No. left = 0 is correct."
+        },
+        {
+          "id": "append",
+          "text": "append cannot store tuples.",
+          "correct": false,
+          "feedback": "No. Tuples are fine."
+        }
+      ]
+    },
+    {
+      "id": "bug-no-movement-choice",
+      "stageId": "practice",
+      "type": "quiz",
+      "quizKind": "bugFinding",
+      "title": "Find The Movement Bug",
+      "prompt": "Bug hunt:\n\nleft = 0\nright = len(nums) - 1\nwhile left < right:\n    pairs.append((nums[left], nums[right]))\nreturn pairs\n\nWhat is wrong?",
+      "hint": "Ask what changes between loop iterations.",
+      "teachingAfterThreeMisses": "The pointers never move. For inputs with at least two items, that loop gets stuck on the same pair.",
+      "successFeedback": "Correct. Pointers need progress.",
+      "choices": [
+        {
+          "id": "no-move",
+          "text": "The pointers never move inward.",
+          "correct": true,
+          "feedback": "Correct. That loop is stuck."
+        },
+        {
+          "id": "return",
+          "text": "Returning pairs is always wrong.",
+          "correct": false,
+          "feedback": "No. Returning pairs is the goal here."
+        },
+        {
+          "id": "left-start",
+          "text": "left should start at -1.",
+          "correct": false,
+          "feedback": "No. left should start at 0."
+        }
+      ]
+    },
+    {
+      "id": "fill-in-inward-pairs",
+      "stageId": "practice",
+      "type": "code",
+      "codeKind": "fillIn",
+      "title": "Fill In: Inward Pairs",
+      "functionName": "inward_pairs",
+      "assetDir": "code/fill-in/inward-pairs",
+      "prompt": "Fill in inward_pairs(nums). Return pairs of values visited by moving left and right inward.",
+      "hint": "Append (nums[left], nums[right]), then move left forward and right backward.",
+      "wrongFeedback": "No. Build the pair from both ends, then move inward.",
+      "teachingAfterThreeMisses": "The loop shape is left = 0, right = len(nums) - 1, while left < right, append values, left += 1, right -= 1.",
+      "successFeedback": "Correct. Good rep.",
+      "solution": "def inward_pairs(nums):\n    pairs = []\n    left = 0\n    right = len(nums) - 1\n    while left < right:\n        pairs.append((nums[left], nums[right]))\n        left += 1\n        right -= 1\n    return pairs"
+    },
+    {
+      "id": "bugfix-exclusive-right",
+      "stageId": "practice",
+      "type": "code",
+      "codeKind": "bugfix",
+      "title": "Bugfix: Exclusive Right",
+      "functionName": "inward_pairs",
+      "assetDir": "code/bugfix/exclusive-right",
+      "prompt": "Fix the broken inward_pairs(nums). The code starts right at len(nums), which is wrong for this drill.",
+      "hint": "right must point at the last valid index before the loop starts.",
+      "wrongFeedback": "No. For this drill, right should start at len(nums) - 1.",
+      "teachingAfterThreeMisses": "`right = len(nums)` is an exclusive bound. This drill uses inclusive bounds, so right must be `len(nums) - 1`.",
+      "successFeedback": "Correct. Off-by-one fixed.",
+      "solution": "right = len(nums) - 1"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "reps": [
+    {
+      "id": "scratch-inward-pairs",
+      "stageId": "fromScratch",
+      "type": "code",
+      "codeKind": "fromScratch",
+      "title": "From Scratch: Inward Pairs",
+      "functionName": "inward_pairs",
+      "assetDir": "code/from-scratch/inward-pairs",
+      "prompt": "Write inward_pairs(nums) from scratch. Return value pairs visited by moving inward.",
+      "hint": "Use left = 0, right = len(nums) - 1, while left < right.",
+      "wrongFeedback": "No. Return the values visited by left and right, not the indexes.",
+      "teachingAfterThreeMisses": "Create a list, append (nums[left], nums[right]) each loop, then move both pointers inward.",
+      "successFeedback": "Correct. Good rep.",
+      "solution": "def inward_pairs(nums):\n    pairs = []\n    left = 0\n    right = len(nums) - 1\n    while left < right:\n        pairs.append((nums[left], nums[right]))\n        left += 1\n        right -= 1\n    return pairs"
+    },
+    {
+      "id": "scratch-string-pairs",
+      "stageId": "fromScratch",
+      "type": "code",
+      "codeKind": "fromScratch",
+      "title": "From Scratch: String Pairs",
+      "functionName": "inward_string_pairs",
+      "assetDir": "code/from-scratch/string-pairs",
+      "prompt": "Write inward_string_pairs(text). Return character pairs visited by moving inward.",
+      "hint": "Strings index like lists. Use text[left] and text[right].",
+      "wrongFeedback": "No. Do not reverse the string. Visit both ends explicitly.",
+      "teachingAfterThreeMisses": "The same pointer loop works on strings: left at 0, right at len(text) - 1, append characters, move inward.",
+      "successFeedback": "Clean. That one counts.",
+      "solution": "def inward_string_pairs(text):\n    pairs = []\n    left = 0\n    right = len(text) - 1\n    while left < right:\n        pairs.append((text[left], text[right]))\n        left += 1\n        right -= 1\n    return pairs"
+    },
+    {
+      "id": "scratch-mirror-sums",
+      "stageId": "fromScratch",
+      "type": "code",
+      "codeKind": "fromScratch",
+      "title": "From Scratch: Mirror Sums",
+      "functionName": "mirror_sums",
+      "assetDir": "code/from-scratch/mirror-sums",
+      "prompt": "Write mirror_sums(nums). Return the sum of each mirrored pair.",
+      "hint": "The current sum is nums[left] + nums[right].",
+      "wrongFeedback": "No. Sum mirrored pairs only. The middle value is not paired.",
+      "teachingAfterThreeMisses": "Append nums[left] + nums[right], then move both pointers inward.",
+      "successFeedback": "Correct. Good rep.",
+      "solution": "def mirror_sums(nums):\n    sums = []\n    left = 0\n    right = len(nums) - 1\n    while left < right:\n        sums.append(nums[left] + nums[right])\n        left += 1\n        right -= 1\n    return sums"
+    },
+    {
+      "id": "scratch-count-steps",
+      "stageId": "fromScratch",
+      "type": "code",
+      "codeKind": "fromScratch",
+      "title": "From Scratch: Count Steps",
+      "functionName": "count_inward_steps",
+      "assetDir": "code/from-scratch/count-steps",
+      "prompt": "Write count_inward_steps(items). Return how many mirrored pairs an inward scan visits.",
+      "hint": "Increment once per loop iteration.",
+      "wrongFeedback": "No. Count pair-visits, not items.",
+      "teachingAfterThreeMisses": "Every time the while loop runs, that is one inward step.",
+      "successFeedback": "Correct. Good rep.",
+      "solution": "def count_inward_steps(items):\n    steps = 0\n    left = 0\n    right = len(items) - 1\n    while left < right:\n        steps += 1\n        left += 1\n        right -= 1\n    return steps"
+    },
+    {
+      "id": "scratch-balanced-mirror-sums",
+      "stageId": "fromScratch",
+      "type": "code",
+      "codeKind": "fromScratch",
+      "title": "From Scratch: Balanced Mirror Sums",
+      "functionName": "balanced_mirror_sums",
+      "assetDir": "code/from-scratch/balanced-mirror-sums",
+      "prompt": "Write balanced_mirror_sums(nums). Return True if every mirrored pair has the same sum. Empty and one-item lists return True.",
+      "hint": "Store the first mirrored sum, then compare later mirrored sums to it.",
+      "wrongFeedback": "No. Compare mirrored pair sums, not mirrored values.",
+      "teachingAfterThreeMisses": "Track an expected sum from the first pair. If any later pair sum differs, return False.",
+      "successFeedback": "Clean. That one counts.",
+      "solution": "def balanced_mirror_sums(nums):\n    left = 0\n    right = len(nums) - 1\n    expected = None\n    while left < right:\n        current = nums[left] + nums[right]\n        if expected is None:\n            expected = current\n        elif current != expected:\n            return False\n        left += 1\n        right -= 1\n    return True"
+    }
+  ]
+}

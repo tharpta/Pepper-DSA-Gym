@@ -1,16 +1,23 @@
 import * as vscode from 'vscode';
 
-export type StepKind = 'explanation' | 'quiz' | 'coding' | 'masteryGate';
-export type QuizKind = 'recognition' | 'codeChoice' | 'bugFinding';
-export type SkillKey = 'recognition' | 'correctCodeSelection' | 'bugFinding' | 'fillInCode' | 'fromScratch' | 'masteryGate';
+export type StageKind = 'explanation' | 'practice' | 'fromScratch' | 'mastery';
+export type RepKind = 'quiz' | 'code';
+export type QuizRepKind = 'recognition' | 'codeChoice' | 'bugFinding';
+export type CodeRepKind = 'fillIn' | 'bugfix' | 'fromScratch' | 'mastery';
 
 export interface MasteryThresholds {
-  recognition: number;
-  correctCodeSelection: number;
-  bugFinding: number;
-  fillInCode: number;
+  practice: number;
   fromScratch: number;
-  masteryGate?: number;
+  mastery: number;
+}
+
+export interface LessonStage {
+  id: string;
+  title: string;
+  kind: StageKind;
+  order: number;
+  threshold?: number;
+  summary?: string;
 }
 
 export interface QuizChoice {
@@ -20,23 +27,42 @@ export interface QuizChoice {
   feedback: string;
 }
 
-export interface LessonStep {
+interface BaseRep {
   id: string;
-  kind: StepKind;
+  stageId: string;
   title: string;
-  prompt?: string;
-  body?: string;
-  quizKind?: QuizKind;
-  skillKey?: SkillKey;
-  choices?: QuizChoice[];
-  starterFocus?: string;
-  hints?: string[];
+  prompt: string;
+  hint?: string;
+  wrongFeedback?: string;
+  teachingAfterThreeMisses?: string;
+  successFeedback?: string;
   solution?: string;
 }
+
+export interface QuizRep extends BaseRep {
+  type: 'quiz';
+  quizKind: QuizRepKind;
+  choices: QuizChoice[];
+}
+
+export interface CodeRep extends BaseRep {
+  type: 'code';
+  codeKind: CodeRepKind;
+  assetDir: string;
+  functionName: string;
+  starter: string;
+  visibleTests: string;
+  hiddenTests: string;
+  checks: unknown;
+  checksUri: vscode.Uri;
+}
+
+export type LessonRep = QuizRep | CodeRep;
 
 export interface LessonManifest {
   id: string;
   title: string;
+  summary: string;
   description: string;
   order: number;
   module: {
@@ -49,18 +75,18 @@ export interface LessonManifest {
     title: string;
     order: number;
   };
-  explanation: string;
+  stages: LessonStage[];
   masteryThresholds: MasteryThresholds;
-  steps: LessonStep[];
+  files: {
+    explanation: string;
+    reps: string[];
+  };
 }
 
 export interface LoadedLesson extends LessonManifest {
   folderUri: vscode.Uri;
-  starter: string;
-  visibleTests: string;
-  hiddenTests: string;
-  checks: unknown;
-  checksUri: vscode.Uri;
+  explanationMarkdown: string;
+  reps: LessonRep[];
 }
 
 export type EvaluationStatus =

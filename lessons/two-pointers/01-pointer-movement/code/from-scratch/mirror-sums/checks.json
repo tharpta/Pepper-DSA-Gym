@@ -1,0 +1,38 @@
+{
+  "steps": {
+    "scratch-mirror-sums": [
+      {
+        "type": "rejectSlicingShortcut",
+        "function": "mirror_sums",
+        "message": "No. That is a Python shortcut. This drill is for pointer movement."
+      },
+      {
+        "type": "rejectReverseBuiltins",
+        "function": "mirror_sums",
+        "message": "No. That is a Python shortcut. This drill is for pointer movement."
+      },
+      {
+        "type": "rejectRightLenExclusive",
+        "function": "mirror_sums",
+        "sequence": "nums",
+        "message": "No. For this drill, right should start at the last valid index: len(nums) - 1."
+      },
+      {
+        "type": "requireTwoPointersOppositeBounds",
+        "function": "mirror_sums",
+        "sequence": "nums",
+        "message": "No. Use two pointers: left = 0 and right = len(nums) - 1."
+      },
+      {
+        "type": "requireWhileLoop",
+        "function": "mirror_sums",
+        "message": "No. This rep is about the two-pointer loop. Use a while loop."
+      },
+      {
+        "type": "requirePointerMoves",
+        "function": "mirror_sums",
+        "message": "No. Your pointers never move inward. That loop either breaks early or runs forever."
+      }
+    ]
+  }
+}
