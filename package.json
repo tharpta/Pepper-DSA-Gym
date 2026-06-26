@@ -1,0 +1,74 @@
+{
+  "name": "pepper-dsa-gym",
+  "displayName": "Pepper DSA Gym",
+  "description": "Private VS Code gym for Python DSA pattern drilling.",
+  "version": "0.0.1",
+  "publisher": "private",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Education"
+  ],
+  "activationEvents": [
+    "onView:pepperDsa.lessonTree",
+    "onCommand:pepperDsa.openLesson",
+    "onCommand:pepperDsa.submit",
+    "onCommand:pepperDsa.resetLesson",
+    "onCommand:pepperDsa.startDailyGym",
+    "onCommand:pepperDsa.createPythonEnv"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "pepperDsa",
+          "title": "Pepper DSA",
+          "icon": "media/pepper.svg"
+        }
+      ]
+    },
+    "views": {
+      "pepperDsa": [
+        {
+          "id": "pepperDsa.lessonTree",
+          "name": "Gym"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "pepperDsa.openLesson",
+        "title": "Pepper DSA: Open Lesson"
+      },
+      {
+        "command": "pepperDsa.submit",
+        "title": "Pepper DSA: Submit Active Drill"
+      },
+      {
+        "command": "pepperDsa.resetLesson",
+        "title": "Pepper DSA: Reset Lesson"
+      },
+      {
+        "command": "pepperDsa.startDailyGym",
+        "title": "Pepper DSA: Start Daily Gym"
+      },
+      {
+        "command": "pepperDsa.createPythonEnv",
+        "title": "Pepper DSA: Create Python Environment"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.3"
+  }
+}
